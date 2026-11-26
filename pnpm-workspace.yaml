@@ -1,0 +1,7 @@
+allowBuilds:
+  better-sqlite3: true
+
+minimumReleaseAgeExclude:
+  - '@next/*'
+  - next
+pmOnFail: ignore

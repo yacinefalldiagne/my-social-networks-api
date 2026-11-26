@@ -1,0 +1,4516 @@
+{
+  "info": {
+    "name": "My Social Networks API v2.0.0",
+    "description": "Collection générée en appelant réellement chaque endpoint sur une instance Express isolée avec SQLite en mémoire. Les réponses ci-dessous sont capturées à l'exécution, pas simulées.\n\nRègles principales : email utilisateur unique ; au moins un organisateur par événement et un administrateur par groupe ; un fil concerne un seul groupe ou événement ; membres/participants requis pour publier ; un seul choix par question ; événements publics uniquement pour la billetterie ; un billet par email et par événement ; capacité vérifiée dans une transaction ; articles de shopping uniques par événement ; covoiturage et liste conditionnés à leur activation.\n\nPour les ressources temporaires, exécutez les requêtes dans l'ordre. Les IDs des réponses POST sont mémorisés dans les variables de collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Démarrage",
+      "item": [
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"version\": \"v1\",\n    \"resources\": [\n      \"users\",\n      \"groups\",\n      \"events\",\n      \"threads and messages\",\n      \"albums and photos\",\n      \"polls and votes\",\n      \"ticket types and tickets\",\n      \"shopping lists\",\n      \"carpools\"\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Utilisateurs",
+      "item": [
+        {
+          "name": "GET /users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/users"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"firstName\": \"Camille\",\n      \"lastName\": \"Martin\",\n      \"email\": \"camille@example.test\",\n      \"phone\": \"+33142000001\",\n      \"bio\": \"Organisatrice et passionnée d'événements.\",\n      \"avatarUrl\": null,\n      \"createdAt\": \"2026-11-26T14:10:38.284Z\",\n      \"updatedAt\": \"2026-11-26T14:10:38.284Z\"\n    },\n    {\n      \"id\": 2,\n      \"firstName\": \"Alex\",\n      \"lastName\": \"Bernard\",\n      \"email\": \"alex@example.test\",\n      \"phone\": \"+33142000002\",\n      \"bio\": \"Aime réunir la communauté.\",\n      \"avatarUrl\": null,\n      \"createdAt\": \"2026-11-26T14:10:38.284Z\",\n      \"updatedAt\": \"2026-11-26T14:10:38.284Z\"\n    },\n    {\n      \"id\": 3,\n      \"firstName\": \"Léa\",\n      \"lastName\": \"Petit\",\n      \"email\": \"lea@example.test\",\n      \"phone\": \"+33142000003\",\n      \"bio\": \"Photographe amateur.\",\n      \"avatarUrl\": null,\n      \"createdAt\": \"2026-11-26T14:10:38.284Z\",\n      \"updatedAt\": \"2026-11-26T14:10:38.284Z\"\n    },\n    {\n      \"id\": 4,\n      \"firstName\": \"Noah\",\n      \"lastName\": \"Robert\",\n      \"email\": \"noah@example.test\",\n      \"phone\": \"+33142000004\",\n      \"bio\": \"Membre de la communauté.\",\n      \"avatarUrl\": null,\n      \"createdAt\": \"2026-11-26T14:10:38.284Z\",\n      \"updatedAt\": \"2026-11-26T14:10:38.284Z\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Postman\",\n  \"lastName\": \"Demo\",\n  \"email\": \"postman-user-1795702238279@example.test\",\n  \"phone\": \"+33140000000\",\n  \"bio\": \"Compte de démonstration\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Postman\",\n  \"lastName\": \"Demo\",\n  \"email\": \"postman-user-1795702238279@example.test\",\n  \"phone\": \"+33140000000\",\n  \"bio\": \"Compte de démonstration\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 5,\n    \"firstName\": \"Postman\",\n    \"lastName\": \"Demo\",\n    \"email\": \"postman-user-1795702238279@example.test\",\n    \"phone\": \"+33140000000\",\n    \"bio\": \"Compte de démonstration\",\n    \"avatarUrl\": null,\n    \"createdAt\": \"2026-11-26T14:10:38.406Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.406Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testUserId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /users/5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{testUserId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{testUserId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 5,\n    \"firstName\": \"Postman\",\n    \"lastName\": \"Demo\",\n    \"email\": \"postman-user-1795702238279@example.test\",\n    \"phone\": \"+33140000000\",\n    \"bio\": \"Compte de démonstration\",\n    \"avatarUrl\": null,\n    \"createdAt\": \"2026-11-26T14:10:38.406Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.406Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /users/5",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{testUserId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Profil mis à jour par Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{testUserId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"bio\": \"Profil mis à jour par Postman\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 5,\n    \"firstName\": \"Postman\",\n    \"lastName\": \"Demo\",\n    \"email\": \"postman-user-1795702238279@example.test\",\n    \"phone\": \"+33140000000\",\n    \"bio\": \"Profil mis à jour par Postman\",\n    \"avatarUrl\": null,\n    \"createdAt\": \"2026-11-26T14:10:38.406Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.416Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /users/5",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{testUserId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/users/{{testUserId}}"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Groupes",
+      "item": [
+        {
+          "name": "GET /groups",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/groups"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/groups"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Les créatifs de Paris\",\n      \"description\": \"Rencontres, ateliers et événements entre créatifs.\",\n      \"iconUrl\": null,\n      \"coverPhotoUrl\": null,\n      \"visibility\": \"public\",\n      \"membersCanPost\": 1,\n      \"membersCanCreateEvents\": 1,\n      \"createdAt\": \"2026-11-26T14:10:38.284Z\",\n      \"updatedAt\": \"2026-11-26T14:10:38.284Z\",\n      \"members\": [\n        {\n          \"userId\": 1,\n          \"role\": \"admin\",\n          \"joinedAt\": \"2026-11-26T14:10:38.284Z\"\n        },\n        {\n          \"userId\": 2,\n          \"role\": \"admin\",\n          \"joinedAt\": \"2026-11-26T14:10:38.284Z\"\n        },\n        {\n          \"userId\": 3,\n          \"role\": \"member\",\n          \"joinedAt\": \"2026-11-26T14:10:38.284Z\"\n        },\n        {\n          \"userId\": 4,\n          \"role\": \"member\",\n          \"joinedAt\": \"2026-11-26T14:10:38.284Z\"\n        }\n      ],\n      \"adminIds\": [\n        1,\n        2\n      ]\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /groups",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/groups"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Groupe Postman\",\n  \"description\": \"Groupe créé par le générateur.\",\n  \"visibility\": \"public\",\n  \"membersCanPost\": true,\n  \"membersCanCreateEvents\": true,\n  \"adminIds\": [\n    1\n  ],\n  \"memberIds\": [\n    3\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/groups"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Groupe Postman\",\n  \"description\": \"Groupe créé par le générateur.\",\n  \"visibility\": \"public\",\n  \"membersCanPost\": true,\n  \"membersCanCreateEvents\": true,\n  \"adminIds\": [\n    1\n  ],\n  \"memberIds\": [\n    3\n  ]\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"Groupe Postman\",\n    \"description\": \"Groupe créé par le générateur.\",\n    \"iconUrl\": null,\n    \"coverPhotoUrl\": null,\n    \"visibility\": \"public\",\n    \"membersCanPost\": 1,\n    \"membersCanCreateEvents\": 1,\n    \"createdAt\": \"2026-11-26T14:10:38.426Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.426Z\",\n    \"members\": [\n      {\n        \"userId\": 1,\n        \"role\": \"admin\",\n        \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n      },\n      {\n        \"userId\": 3,\n        \"role\": \"member\",\n        \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n      }\n    ],\n    \"adminIds\": [\n      1\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testGroupId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /groups/2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/groups/{{testGroupId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/groups/{{testGroupId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"Groupe Postman\",\n    \"description\": \"Groupe créé par le générateur.\",\n    \"iconUrl\": null,\n    \"coverPhotoUrl\": null,\n    \"visibility\": \"public\",\n    \"membersCanPost\": 1,\n    \"membersCanCreateEvents\": 1,\n    \"createdAt\": \"2026-11-26T14:10:38.426Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.426Z\",\n    \"members\": [\n      {\n        \"userId\": 1,\n        \"role\": \"admin\",\n        \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n      },\n      {\n        \"userId\": 3,\n        \"role\": \"member\",\n        \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n      }\n    ],\n    \"adminIds\": [\n      1\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /groups/2/members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/groups/{{testGroupId}}/members"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/groups/{{testGroupId}}/members"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"userId\": 1,\n      \"role\": \"admin\",\n      \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n    },\n    {\n      \"userId\": 3,\n      \"role\": \"member\",\n      \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /groups/2/members",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/groups/{{testGroupId}}/members"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 4,\n  \"role\": \"member\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/groups/{{testGroupId}}/members"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 4,\n  \"role\": \"member\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"Groupe Postman\",\n    \"description\": \"Groupe créé par le générateur.\",\n    \"iconUrl\": null,\n    \"coverPhotoUrl\": null,\n    \"visibility\": \"public\",\n    \"membersCanPost\": 1,\n    \"membersCanCreateEvents\": 1,\n    \"createdAt\": \"2026-11-26T14:10:38.426Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.426Z\",\n    \"members\": [\n      {\n        \"userId\": 1,\n        \"role\": \"admin\",\n        \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n      },\n      {\n        \"userId\": 3,\n        \"role\": \"member\",\n        \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n      },\n      {\n        \"userId\": 4,\n        \"role\": \"member\",\n        \"joinedAt\": \"2026-11-26T14:10:38.441Z\"\n      }\n    ],\n    \"adminIds\": [\n      1\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /groups/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/groups/{{testGroupId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Description mise à jour.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/groups/{{testGroupId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"Description mise à jour.\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"Groupe Postman\",\n    \"description\": \"Description mise à jour.\",\n    \"iconUrl\": null,\n    \"coverPhotoUrl\": null,\n    \"visibility\": \"public\",\n    \"membersCanPost\": 1,\n    \"membersCanCreateEvents\": 1,\n    \"createdAt\": \"2026-11-26T14:10:38.426Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.448Z\",\n    \"members\": [\n      {\n        \"userId\": 1,\n        \"role\": \"admin\",\n        \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n      },\n      {\n        \"userId\": 3,\n        \"role\": \"member\",\n        \"joinedAt\": \"2026-11-26T14:10:38.426Z\"\n      },\n      {\n        \"userId\": 4,\n        \"role\": \"member\",\n        \"joinedAt\": \"2026-11-26T14:10:38.441Z\"\n      }\n    ],\n    \"adminIds\": [\n      1\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /groups/2/members/4",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/groups/{{testGroupId}}/members/4"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/groups/{{testGroupId}}/members/4"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /groups/2",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/groups/{{testGroupId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/groups/{{testGroupId}}"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Événements",
+      "item": [
+        {
+          "name": "GET /events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/events"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Atelier créatif du samedi\",\n      \"description\": \"Une journée de rencontres et de création collective.\",\n      \"startAt\": \"2027-06-12T09:00:00.000Z\",\n      \"endAt\": \"2027-06-12T17:00:00.000Z\",\n      \"venue\": \"12 rue de la Paix, Paris\",\n      \"coverPhotoUrl\": null,\n      \"visibility\": \"public\",\n      \"groupId\": 1,\n      \"shoppingListEnabled\": true,\n      \"carpoolEnabled\": true,\n      \"externalSharingEnabled\": false,\n      \"createdAt\": \"2026-11-26T14:10:38.284Z\",\n      \"updatedAt\": \"2026-11-26T14:10:38.284Z\",\n      \"canShareExternally\": true,\n      \"organizerIds\": [\n        1,\n        2\n      ],\n      \"participantIds\": [\n        3,\n        4\n      ]\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /events",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Événement Postman\",\n  \"description\": \"Événement créé par le générateur.\",\n  \"startAt\": \"2027-07-10T10:00:00.000Z\",\n  \"endAt\": \"2027-07-10T12:00:00.000Z\",\n  \"venue\": \"Paris\",\n  \"visibility\": \"public\",\n  \"organizerIds\": [\n    1\n  ],\n  \"participantIds\": [\n    3\n  ],\n  \"createdById\": 1,\n  \"groupId\": 1,\n  \"inviteGroupMembers\": true,\n  \"shoppingListEnabled\": true,\n  \"carpoolEnabled\": true,\n  \"externalSharingEnabled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Événement Postman\",\n  \"description\": \"Événement créé par le générateur.\",\n  \"startAt\": \"2027-07-10T10:00:00.000Z\",\n  \"endAt\": \"2027-07-10T12:00:00.000Z\",\n  \"venue\": \"Paris\",\n  \"visibility\": \"public\",\n  \"organizerIds\": [\n    1\n  ],\n  \"participantIds\": [\n    3\n  ],\n  \"createdById\": 1,\n  \"groupId\": 1,\n  \"inviteGroupMembers\": true,\n  \"shoppingListEnabled\": true,\n  \"carpoolEnabled\": true,\n  \"externalSharingEnabled\": true\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"Événement Postman\",\n    \"description\": \"Événement créé par le générateur.\",\n    \"startAt\": \"2027-07-10T10:00:00.000Z\",\n    \"endAt\": \"2027-07-10T12:00:00.000Z\",\n    \"venue\": \"Paris\",\n    \"coverPhotoUrl\": null,\n    \"visibility\": \"public\",\n    \"groupId\": 1,\n    \"shoppingListEnabled\": true,\n    \"carpoolEnabled\": true,\n    \"externalSharingEnabled\": true,\n    \"createdAt\": \"2026-11-26T14:10:38.460Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.460Z\",\n    \"canShareExternally\": true,\n    \"organizerIds\": [\n      1\n    ],\n    \"participantIds\": [\n      2,\n      3,\n      4\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testEventId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /events/2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"Événement Postman\",\n    \"description\": \"Événement créé par le générateur.\",\n    \"startAt\": \"2027-07-10T10:00:00.000Z\",\n    \"endAt\": \"2027-07-10T12:00:00.000Z\",\n    \"venue\": \"Paris\",\n    \"coverPhotoUrl\": null,\n    \"visibility\": \"public\",\n    \"groupId\": 1,\n    \"shoppingListEnabled\": true,\n    \"carpoolEnabled\": true,\n    \"externalSharingEnabled\": true,\n    \"createdAt\": \"2026-11-26T14:10:38.460Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.460Z\",\n    \"canShareExternally\": true,\n    \"organizerIds\": [\n      1\n    ],\n    \"participantIds\": [\n      2,\n      3,\n      4\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /events/2/participants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}/participants"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}/participants"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"firstName\": \"Camille\",\n      \"lastName\": \"Martin\",\n      \"email\": \"camille@example.test\",\n      \"role\": \"organizer\",\n      \"joinedAt\": \"2026-11-26T14:10:38.461Z\"\n    },\n    {\n      \"id\": 2,\n      \"firstName\": \"Alex\",\n      \"lastName\": \"Bernard\",\n      \"email\": \"alex@example.test\",\n      \"role\": \"participant\",\n      \"joinedAt\": \"2026-11-26T14:10:38.461Z\"\n    },\n    {\n      \"id\": 3,\n      \"firstName\": \"Léa\",\n      \"lastName\": \"Petit\",\n      \"email\": \"lea@example.test\",\n      \"role\": \"participant\",\n      \"joinedAt\": \"2026-11-26T14:10:38.461Z\"\n    },\n    {\n      \"id\": 4,\n      \"firstName\": \"Noah\",\n      \"lastName\": \"Robert\",\n      \"email\": \"noah@example.test\",\n      \"role\": \"participant\",\n      \"joinedAt\": \"2026-11-26T14:10:38.461Z\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /events/2/participants",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}/participants"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{testUserId}}\",\n  \"role\": \"participant\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}/participants"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": \"{{testUserId}}\",\n  \"role\": \"participant\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"Événement Postman\",\n    \"description\": \"Événement créé par le générateur.\",\n    \"startAt\": \"2027-07-10T10:00:00.000Z\",\n    \"endAt\": \"2027-07-10T12:00:00.000Z\",\n    \"venue\": \"Paris\",\n    \"coverPhotoUrl\": null,\n    \"visibility\": \"public\",\n    \"groupId\": 1,\n    \"shoppingListEnabled\": true,\n    \"carpoolEnabled\": true,\n    \"externalSharingEnabled\": true,\n    \"createdAt\": \"2026-11-26T14:10:38.460Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.460Z\",\n    \"canShareExternally\": true,\n    \"organizerIds\": [\n      1\n    ],\n    \"participantIds\": [\n      2,\n      3,\n      4,\n      5\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /events/2/participants/5",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}/participants/{{testUserId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}/participants/{{testUserId}}"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /events/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Événement Postman mis à jour\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Événement Postman mis à jour\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"Événement Postman mis à jour\",\n    \"description\": \"Événement créé par le générateur.\",\n    \"startAt\": \"2027-07-10T10:00:00.000Z\",\n    \"endAt\": \"2027-07-10T12:00:00.000Z\",\n    \"venue\": \"Paris\",\n    \"coverPhotoUrl\": null,\n    \"visibility\": \"public\",\n    \"groupId\": 1,\n    \"shoppingListEnabled\": true,\n    \"carpoolEnabled\": true,\n    \"externalSharingEnabled\": true,\n    \"createdAt\": \"2026-11-26T14:10:38.460Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.473Z\",\n    \"canShareExternally\": true,\n    \"organizerIds\": [\n      1\n    ],\n    \"participantIds\": [\n      2,\n      3,\n      4\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /events/2",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Discussions",
+      "item": [
+        {
+          "name": "GET /threads",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/threads"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/threads"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"Discussion générale\",\n      \"groupId\": 1,\n      \"eventId\": null,\n      \"createdAt\": \"2026-11-26T14:10:38.284Z\",\n      \"updatedAt\": \"2026-11-26T14:10:38.284Z\",\n      \"messageCount\": 1\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Infos pratiques\",\n      \"groupId\": null,\n      \"eventId\": 1,\n      \"createdAt\": \"2026-11-26T14:10:38.284Z\",\n      \"updatedAt\": \"2026-11-26T14:10:38.284Z\",\n      \"messageCount\": 0\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /threads",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/threads"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fil Postman\",\n  \"eventId\": \"{{testEventId}}\",\n  \"createdById\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/threads"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fil Postman\",\n  \"eventId\": \"{{testEventId}}\",\n  \"createdById\": 3\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 3,\n    \"name\": \"Fil Postman\",\n    \"groupId\": null,\n    \"eventId\": 2,\n    \"createdAt\": \"2026-11-26T14:10:38.478Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.478Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testThreadId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /threads/3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/threads/{{testThreadId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/threads/{{testThreadId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 3,\n    \"name\": \"Fil Postman\",\n    \"groupId\": null,\n    \"eventId\": 2,\n    \"createdAt\": \"2026-11-26T14:10:38.478Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.478Z\",\n    \"messages\": []\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /threads/3/messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/threads/{{testThreadId}}/messages"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/threads/{{testThreadId}}/messages"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /threads/3/messages",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/threads/{{testThreadId}}/messages"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"content\": \"Premier message.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/threads/{{testThreadId}}/messages"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 3,\n  \"content\": \"Premier message.\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"threadId\": 3,\n    \"userId\": 3,\n    \"content\": \"Premier message.\",\n    \"createdAt\": \"2026-11-26T14:10:38.484Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.484Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testMessageId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /messages/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/{{testMessageId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"content\": \"Message modifié.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/messages/{{testMessageId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 3,\n  \"content\": \"Message modifié.\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"threadId\": 3,\n    \"userId\": 3,\n    \"content\": \"Message modifié.\",\n    \"createdAt\": \"2026-11-26T14:10:38.484Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.488Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /messages/2/comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/{{testMessageId}}/comments"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/messages/{{testMessageId}}/comments"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /messages/2/comments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/{{testMessageId}}/comments"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 4,\n  \"content\": \"Commentaire de test.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/messages/{{testMessageId}}/comments"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 4,\n  \"content\": \"Commentaire de test.\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"messageId\": 2,\n    \"userId\": 4,\n    \"content\": \"Commentaire de test.\",\n    \"createdAt\": \"2026-11-26T14:10:38.493Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.493Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testCommentId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /comments/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/comments/{{testCommentId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 4,\n  \"content\": \"Commentaire modifié.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/comments/{{testCommentId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 4,\n  \"content\": \"Commentaire modifié.\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"messageId\": 2,\n    \"userId\": 4,\n    \"content\": \"Commentaire modifié.\",\n    \"createdAt\": \"2026-11-26T14:10:38.493Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.495Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /comments/2?userId=4",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/comments/{{testCommentId}}?userId=4"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/comments/{{testCommentId}}?userId=4"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /messages/2?userId=3",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/messages/{{testMessageId}}?userId=3"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/messages/{{testMessageId}}?userId=3"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /threads/3",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/threads/{{testThreadId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Fil modifié\",\n  \"userId\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/threads/{{testThreadId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Fil modifié\",\n  \"userId\": 3\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 3,\n    \"name\": \"Fil modifié\",\n    \"groupId\": null,\n    \"eventId\": 2,\n    \"createdAt\": \"2026-11-26T14:10:38.478Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.500Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /threads/3?userId=1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/threads/{{testThreadId}}?userId=1"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/threads/{{testThreadId}}?userId=1"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Albums photo",
+      "item": [
+        {
+          "name": "GET /albums",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/albums"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/albums"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"eventId\": 1,\n      \"name\": \"Souvenirs\",\n      \"description\": \"Les photos de la journée.\",\n      \"createdById\": 1,\n      \"createdAt\": \"2026-11-26T14:10:38.284Z\",\n      \"updatedAt\": \"2026-11-26T14:10:38.284Z\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /albums",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/albums"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{testEventId}}\",\n  \"name\": \"Album Postman\",\n  \"description\": \"Photos de démonstration.\",\n  \"createdById\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/albums"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"eventId\": \"{{testEventId}}\",\n  \"name\": \"Album Postman\",\n  \"description\": \"Photos de démonstration.\",\n  \"createdById\": 1\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"name\": \"Album Postman\",\n    \"description\": \"Photos de démonstration.\",\n    \"createdById\": 1,\n    \"createdAt\": \"2026-11-26T14:10:38.505Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.505Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testAlbumId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /albums/2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/albums/{{testAlbumId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/albums/{{testAlbumId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"name\": \"Album Postman\",\n    \"description\": \"Photos de démonstration.\",\n    \"createdById\": 1,\n    \"createdAt\": \"2026-11-26T14:10:38.505Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.505Z\",\n    \"photos\": []\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /albums/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/albums/{{testAlbumId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Album modifié\",\n  \"userId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/albums/{{testAlbumId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Album modifié\",\n  \"userId\": 1\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"name\": \"Album modifié\",\n    \"description\": \"Photos de démonstration.\",\n    \"createdById\": 1,\n    \"createdAt\": \"2026-11-26T14:10:38.505Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.511Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /albums/2/photos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/albums/{{testAlbumId}}/photos"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/albums/{{testAlbumId}}/photos"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /albums/2/photos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/albums/{{testAlbumId}}/photos"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"url\": \"https://images.example.test/postman.jpg\",\n  \"caption\": \"Photo de démonstration.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/albums/{{testAlbumId}}/photos"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 3,\n  \"url\": \"https://images.example.test/postman.jpg\",\n  \"caption\": \"Photo de démonstration.\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"albumId\": 2,\n    \"userId\": 3,\n    \"url\": \"https://images.example.test/postman.jpg\",\n    \"caption\": \"Photo de démonstration.\",\n    \"createdAt\": \"2026-11-26T14:10:38.514Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.514Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testPhotoId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /photos/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/photos/{{testPhotoId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"caption\": \"Légende mise à jour.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/photos/{{testPhotoId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 3,\n  \"caption\": \"Légende mise à jour.\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"albumId\": 2,\n    \"userId\": 3,\n    \"url\": \"https://images.example.test/postman.jpg\",\n    \"caption\": \"Légende mise à jour.\",\n    \"createdAt\": \"2026-11-26T14:10:38.514Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.517Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /photos/2/comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/photos/{{testPhotoId}}/comments"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/photos/{{testPhotoId}}/comments"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /photos/2/comments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/photos/{{testPhotoId}}/comments"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 4,\n  \"content\": \"Belle photo !\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/photos/{{testPhotoId}}/comments"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 4,\n  \"content\": \"Belle photo !\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"photoId\": 2,\n    \"userId\": 4,\n    \"content\": \"Belle photo !\",\n    \"createdAt\": \"2026-11-26T14:10:38.520Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.520Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testPhotoCommentId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /photo-comments/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/photo-comments/{{testPhotoCommentId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 4,\n  \"content\": \"Très belle photo !\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/photo-comments/{{testPhotoCommentId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 4,\n  \"content\": \"Très belle photo !\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"photoId\": 2,\n    \"userId\": 4,\n    \"content\": \"Très belle photo !\",\n    \"createdAt\": \"2026-11-26T14:10:38.520Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.523Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /photo-comments/2?userId=4",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/photo-comments/{{testPhotoCommentId}}?userId=4"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/photo-comments/{{testPhotoCommentId}}?userId=4"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /photos/2?userId=3",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/photos/{{testPhotoId}}?userId=3"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/photos/{{testPhotoId}}?userId=3"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /albums/2?userId=1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/albums/{{testAlbumId}}?userId=1"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/albums/{{testAlbumId}}?userId=1"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sondages",
+      "item": [
+        {
+          "name": "GET /polls?eventId=2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/polls?eventId={{testEventId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/polls?eventId={{testEventId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /polls",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/polls"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{testEventId}}\",\n  \"createdById\": 1,\n  \"title\": \"Sondage Postman\",\n  \"endsAt\": \"2027-06-10T20:00:00.000Z\",\n  \"questions\": [\n    {\n      \"prompt\": \"Quel atelier ?\",\n      \"options\": [\n        \"Sérigraphie\",\n        \"Poterie\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/polls"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"eventId\": \"{{testEventId}}\",\n  \"createdById\": 1,\n  \"title\": \"Sondage Postman\",\n  \"endsAt\": \"2027-06-10T20:00:00.000Z\",\n  \"questions\": [\n    {\n      \"prompt\": \"Quel atelier ?\",\n      \"options\": [\n        \"Sérigraphie\",\n        \"Poterie\"\n      ]\n    }\n  ]\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"createdById\": 1,\n    \"title\": \"Sondage Postman\",\n    \"endsAt\": \"2027-06-10T20:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.530Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.530Z\",\n    \"questions\": [\n      {\n        \"id\": 2,\n        \"pollId\": 2,\n        \"prompt\": \"Quel atelier ?\",\n        \"position\": 0,\n        \"options\": [\n          {\n            \"id\": 3,\n            \"questionId\": 2,\n            \"label\": \"Sérigraphie\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 4,\n            \"questionId\": 2,\n            \"label\": \"Poterie\",\n            \"position\": 1,\n            \"votes\": 0\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testPollId', pm.response.json().data.id);",
+                  "pm.collectionVariables.set('testQuestionId', pm.response.json().data.questions[0].id);",
+                  "pm.collectionVariables.set('testOptionId', pm.response.json().data.questions[0].options[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /polls/2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/polls/{{testPollId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/polls/{{testPollId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"createdById\": 1,\n    \"title\": \"Sondage Postman\",\n    \"endsAt\": \"2027-06-10T20:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.530Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.530Z\",\n    \"questions\": [\n      {\n        \"id\": 2,\n        \"pollId\": 2,\n        \"prompt\": \"Quel atelier ?\",\n        \"position\": 0,\n        \"options\": [\n          {\n            \"id\": 3,\n            \"questionId\": 2,\n            \"label\": \"Sérigraphie\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 4,\n            \"questionId\": 2,\n            \"label\": \"Poterie\",\n            \"position\": 1,\n            \"votes\": 0\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /polls/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/polls/{{testPollId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"title\": \"Sondage mis à jour\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/polls/{{testPollId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 1,\n  \"title\": \"Sondage mis à jour\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"createdById\": 1,\n    \"title\": \"Sondage mis à jour\",\n    \"endsAt\": \"2027-06-10T20:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.530Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.534Z\",\n    \"questions\": [\n      {\n        \"id\": 2,\n        \"pollId\": 2,\n        \"prompt\": \"Quel atelier ?\",\n        \"position\": 0,\n        \"options\": [\n          {\n            \"id\": 3,\n            \"questionId\": 2,\n            \"label\": \"Sérigraphie\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 4,\n            \"questionId\": 2,\n            \"label\": \"Poterie\",\n            \"position\": 1,\n            \"votes\": 0\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /polls/2/questions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/polls/{{testPollId}}/questions"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"prompt\": \"Quel horaire ?\",\n  \"options\": [\n    \"Matin\",\n    \"Après-midi\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/polls/{{testPollId}}/questions"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 1,\n  \"prompt\": \"Quel horaire ?\",\n  \"options\": [\n    \"Matin\",\n    \"Après-midi\"\n  ]\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"createdById\": 1,\n    \"title\": \"Sondage mis à jour\",\n    \"endsAt\": \"2027-06-10T20:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.530Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.534Z\",\n    \"questions\": [\n      {\n        \"id\": 2,\n        \"pollId\": 2,\n        \"prompt\": \"Quel atelier ?\",\n        \"position\": 0,\n        \"options\": [\n          {\n            \"id\": 3,\n            \"questionId\": 2,\n            \"label\": \"Sérigraphie\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 4,\n            \"questionId\": 2,\n            \"label\": \"Poterie\",\n            \"position\": 1,\n            \"votes\": 0\n          }\n        ]\n      },\n      {\n        \"id\": 3,\n        \"pollId\": 2,\n        \"prompt\": \"Quel horaire ?\",\n        \"position\": 1,\n        \"options\": [\n          {\n            \"id\": 5,\n            \"questionId\": 3,\n            \"label\": \"Matin\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 6,\n            \"questionId\": 3,\n            \"label\": \"Après-midi\",\n            \"position\": 1,\n            \"votes\": 0\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testQuestion2Id', pm.response.json().data.questions[1].id);",
+                  "pm.collectionVariables.set('testQuestion2OptionId', pm.response.json().data.questions[1].options[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /poll-questions/2/options",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/poll-questions/{{testQuestionId}}/options"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"label\": \"Gravure\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/poll-questions/{{testQuestionId}}/options"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 1,\n  \"label\": \"Gravure\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"createdById\": 1,\n    \"title\": \"Sondage mis à jour\",\n    \"endsAt\": \"2027-06-10T20:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.530Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.534Z\",\n    \"questions\": [\n      {\n        \"id\": 2,\n        \"pollId\": 2,\n        \"prompt\": \"Quel atelier ?\",\n        \"position\": 0,\n        \"options\": [\n          {\n            \"id\": 3,\n            \"questionId\": 2,\n            \"label\": \"Sérigraphie\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 4,\n            \"questionId\": 2,\n            \"label\": \"Poterie\",\n            \"position\": 1,\n            \"votes\": 0\n          },\n          {\n            \"id\": 7,\n            \"questionId\": 2,\n            \"label\": \"Gravure\",\n            \"position\": 2,\n            \"votes\": 0\n          }\n        ]\n      },\n      {\n        \"id\": 3,\n        \"pollId\": 2,\n        \"prompt\": \"Quel horaire ?\",\n        \"position\": 1,\n        \"options\": [\n          {\n            \"id\": 5,\n            \"questionId\": 3,\n            \"label\": \"Matin\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 6,\n            \"questionId\": 3,\n            \"label\": \"Après-midi\",\n            \"position\": 1,\n            \"votes\": 0\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testExtraOptionId', pm.response.json().data.questions[0].options[2].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /poll-options/7",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/poll-options/{{testExtraOptionId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"label\": \"Gravure sur bois\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/poll-options/{{testExtraOptionId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 1,\n  \"label\": \"Gravure sur bois\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"createdById\": 1,\n    \"title\": \"Sondage mis à jour\",\n    \"endsAt\": \"2027-06-10T20:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.530Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.534Z\",\n    \"questions\": [\n      {\n        \"id\": 2,\n        \"pollId\": 2,\n        \"prompt\": \"Quel atelier ?\",\n        \"position\": 0,\n        \"options\": [\n          {\n            \"id\": 3,\n            \"questionId\": 2,\n            \"label\": \"Sérigraphie\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 4,\n            \"questionId\": 2,\n            \"label\": \"Poterie\",\n            \"position\": 1,\n            \"votes\": 0\n          },\n          {\n            \"id\": 7,\n            \"questionId\": 2,\n            \"label\": \"Gravure sur bois\",\n            \"position\": 2,\n            \"votes\": 0\n          }\n        ]\n      },\n      {\n        \"id\": 3,\n        \"pollId\": 2,\n        \"prompt\": \"Quel horaire ?\",\n        \"position\": 1,\n        \"options\": [\n          {\n            \"id\": 5,\n            \"questionId\": 3,\n            \"label\": \"Matin\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 6,\n            \"questionId\": 3,\n            \"label\": \"Après-midi\",\n            \"position\": 1,\n            \"votes\": 0\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /poll-options/7?userId=1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/poll-options/{{testExtraOptionId}}?userId=1"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/poll-options/{{testExtraOptionId}}?userId=1"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /poll-questions/3",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/poll-questions/{{testQuestion2Id}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"prompt\": \"À quelle heure ?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/poll-questions/{{testQuestion2Id}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 1,\n  \"prompt\": \"À quelle heure ?\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"createdById\": 1,\n    \"title\": \"Sondage mis à jour\",\n    \"endsAt\": \"2027-06-10T20:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.530Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.534Z\",\n    \"questions\": [\n      {\n        \"id\": 2,\n        \"pollId\": 2,\n        \"prompt\": \"Quel atelier ?\",\n        \"position\": 0,\n        \"options\": [\n          {\n            \"id\": 3,\n            \"questionId\": 2,\n            \"label\": \"Sérigraphie\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 4,\n            \"questionId\": 2,\n            \"label\": \"Poterie\",\n            \"position\": 1,\n            \"votes\": 0\n          }\n        ]\n      },\n      {\n        \"id\": 3,\n        \"pollId\": 2,\n        \"prompt\": \"À quelle heure ?\",\n        \"position\": 1,\n        \"options\": [\n          {\n            \"id\": 5,\n            \"questionId\": 3,\n            \"label\": \"Matin\",\n            \"position\": 0,\n            \"votes\": 0\n          },\n          {\n            \"id\": 6,\n            \"questionId\": 3,\n            \"label\": \"Après-midi\",\n            \"position\": 1,\n            \"votes\": 0\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /polls/2/votes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/polls/{{testPollId}}/votes"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"answers\": [\n    {\n      \"questionId\": \"{{testQuestionId}}\",\n      \"optionId\": \"{{testOptionId}}\"\n    },\n    {\n      \"questionId\": \"{{testQuestion2Id}}\",\n      \"optionId\": \"{{testQuestion2OptionId}}\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/polls/{{testPollId}}/votes"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 3,\n  \"answers\": [\n    {\n      \"questionId\": \"{{testQuestionId}}\",\n      \"optionId\": \"{{testOptionId}}\"\n    },\n    {\n      \"questionId\": \"{{testQuestion2Id}}\",\n      \"optionId\": \"{{testQuestion2OptionId}}\"\n    }\n  ]\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"questionId\": 2,\n      \"userId\": 3,\n      \"optionId\": 3,\n      \"optionLabel\": \"Sérigraphie\",\n      \"updatedAt\": \"2026-11-26T14:10:38.549Z\"\n    },\n    {\n      \"questionId\": 3,\n      \"userId\": 3,\n      \"optionId\": 5,\n      \"optionLabel\": \"Matin\",\n      \"updatedAt\": \"2026-11-26T14:10:38.549Z\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /polls/2/votes?userId=3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/polls/{{testPollId}}/votes?userId=3"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/polls/{{testPollId}}/votes?userId=3"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"questionId\": 2,\n      \"userId\": 3,\n      \"optionId\": 3,\n      \"optionLabel\": \"Sérigraphie\",\n      \"updatedAt\": \"2026-11-26T14:10:38.549Z\"\n    },\n    {\n      \"questionId\": 3,\n      \"userId\": 3,\n      \"optionId\": 5,\n      \"optionLabel\": \"Matin\",\n      \"updatedAt\": \"2026-11-26T14:10:38.549Z\"\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /polls/2/votes/3",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/polls/{{testPollId}}/votes/3"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/polls/{{testPollId}}/votes/3"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /poll-questions/3?userId=1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/poll-questions/{{testQuestion2Id}}?userId=1"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/poll-questions/{{testQuestion2Id}}?userId=1"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /polls/2?userId=1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/polls/{{testPollId}}?userId=1"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/polls/{{testPollId}}?userId=1"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Billetterie",
+      "item": [
+        {
+          "name": "GET /ticket-types?eventId=2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ticket-types?eventId={{testEventId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/ticket-types?eventId={{testEventId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /ticket-types",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ticket-types"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"{{testEventId}}\",\n  \"createdById\": 1,\n  \"name\": \"Billet Postman\",\n  \"price\": 9.5,\n  \"quantity\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/ticket-types"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"eventId\": \"{{testEventId}}\",\n  \"createdById\": 1,\n  \"name\": \"Billet Postman\",\n  \"price\": 9.5,\n  \"quantity\": 2\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"name\": \"Billet Postman\",\n    \"price\": 9.5,\n    \"quantity\": 2,\n    \"createdAt\": \"2026-11-26T14:10:38.559Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.559Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testTicketTypeId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /ticket-types/2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ticket-types/{{testTicketTypeId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/ticket-types/{{testTicketTypeId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"name\": \"Billet Postman\",\n    \"price\": 9.5,\n    \"quantity\": 2,\n    \"createdAt\": \"2026-11-26T14:10:38.559Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.559Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /ticket-types/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ticket-types/{{testTicketTypeId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"quantity\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/ticket-types/{{testTicketTypeId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 1,\n  \"quantity\": 3\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"name\": \"Billet Postman\",\n    \"price\": 9.5,\n    \"quantity\": 3,\n    \"createdAt\": \"2026-11-26T14:10:38.559Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.564Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /events/2/tickets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}/tickets"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}/tickets"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /events/2/tickets",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}/tickets"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticketTypeId\": \"{{testTicketTypeId}}\",\n  \"firstName\": \"Postman\",\n  \"lastName\": \"Acheteur\",\n  \"email\": \"{{ticketBuyerEmail}}\",\n  \"address\": \"10 rue de la Paix, Paris\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}/tickets"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ticketTypeId\": \"{{testTicketTypeId}}\",\n  \"firstName\": \"Postman\",\n  \"lastName\": \"Acheteur\",\n  \"email\": \"{{ticketBuyerEmail}}\",\n  \"address\": \"10 rue de la Paix, Paris\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"ticketTypeId\": 2,\n    \"firstName\": \"Postman\",\n    \"lastName\": \"Acheteur\",\n    \"email\": \"postman-ticket-1795702238279@example.test\",\n    \"address\": \"10 rue de la Paix, Paris\",\n    \"purchasedAt\": \"2026-11-26T14:10:38.570Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testTicketId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /tickets/2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tickets/{{testTicketId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/tickets/{{testTicketId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"ticketTypeId\": 2,\n    \"firstName\": \"Postman\",\n    \"lastName\": \"Acheteur\",\n    \"email\": \"postman-ticket-1795702238279@example.test\",\n    \"address\": \"10 rue de la Paix, Paris\",\n    \"purchasedAt\": \"2026-11-26T14:10:38.570Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /tickets/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tickets/{{testTicketId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Postman\",\n  \"address\": \"12 rue de la Paix, Paris\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/tickets/{{testTicketId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Postman\",\n  \"address\": \"12 rue de la Paix, Paris\"\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"ticketTypeId\": 2,\n    \"firstName\": \"Postman\",\n    \"lastName\": \"Acheteur\",\n    \"email\": \"postman-ticket-1795702238279@example.test\",\n    \"address\": \"12 rue de la Paix, Paris\",\n    \"purchasedAt\": \"2026-11-26T14:10:38.570Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /tickets/2",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tickets/{{testTicketId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/tickets/{{testTicketId}}"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /ticket-types/2?userId=1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ticket-types/{{testTicketTypeId}}?userId=1"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/ticket-types/{{testTicketTypeId}}?userId=1"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shopping list",
+      "item": [
+        {
+          "name": "GET /events/2/shopping-items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}/shopping-items"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}/shopping-items"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /events/2/shopping-items",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}/shopping-items"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"name\": \"Serviettes 1795702238279\",\n  \"quantity\": 12,\n  \"arrivalAt\": \"2027-06-12T10:00:00.000Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}/shopping-items"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 3,\n  \"name\": \"Serviettes 1795702238279\",\n  \"quantity\": 12,\n  \"arrivalAt\": \"2027-06-12T10:00:00.000Z\"\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"userId\": 3,\n    \"name\": \"Serviettes 1795702238279\",\n    \"quantity\": 12,\n    \"arrivalAt\": \"2027-06-12T10:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.586Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.586Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testShoppingItemId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /shopping-items/2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/shopping-items/{{testShoppingItemId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/shopping-items/{{testShoppingItemId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"userId\": 3,\n    \"name\": \"Serviettes 1795702238279\",\n    \"quantity\": 12,\n    \"arrivalAt\": \"2027-06-12T10:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.586Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.586Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /shopping-items/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/shopping-items/{{testShoppingItemId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"quantity\": 15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/shopping-items/{{testShoppingItemId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 3,\n  \"quantity\": 15\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"userId\": 3,\n    \"name\": \"Serviettes 1795702238279\",\n    \"quantity\": 15,\n    \"arrivalAt\": \"2027-06-12T10:00:00.000Z\",\n    \"createdAt\": \"2026-11-26T14:10:38.586Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.591Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /shopping-items/2?userId=3",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/shopping-items/{{testShoppingItemId}}?userId=3"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/shopping-items/{{testShoppingItemId}}?userId=3"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Covoiturage",
+      "item": [
+        {
+          "name": "GET /events/2/carpools",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}/carpools"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}/carpools"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /events/2/carpools",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/events/{{testEventId}}/carpools"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"startLocation\": \"Montréal, Paris\",\n  \"departureAt\": \"2027-06-12T08:00:00.000Z\",\n  \"price\": 5,\n  \"seatsAvailable\": 3,\n  \"maxDetourMinutes\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/events/{{testEventId}}/carpools"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 3,\n  \"startLocation\": \"Montréal, Paris\",\n  \"departureAt\": \"2027-06-12T08:00:00.000Z\",\n  \"price\": 5,\n  \"seatsAvailable\": 3,\n  \"maxDetourMinutes\": 30\n}"
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"userId\": 3,\n    \"startLocation\": \"Montréal, Paris\",\n    \"departureAt\": \"2027-06-12T08:00:00.000Z\",\n    \"price\": 5,\n    \"seatsAvailable\": 3,\n    \"maxDetourMinutes\": 30,\n    \"createdAt\": \"2026-11-26T14:10:38.597Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.597Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "pm.collectionVariables.set('testCarpoolId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /carpools/2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carpools/{{testCarpoolId}}"
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/carpools/{{testCarpoolId}}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"userId\": 3,\n    \"startLocation\": \"Montréal, Paris\",\n    \"departureAt\": \"2027-06-12T08:00:00.000Z\",\n    \"price\": 5,\n    \"seatsAvailable\": 3,\n    \"maxDetourMinutes\": 30,\n    \"createdAt\": \"2026-11-26T14:10:38.597Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.597Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /carpools/2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/carpools/{{testCarpoolId}}"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 3,\n  \"seatsAvailable\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/carpools/{{testCarpoolId}}"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 3,\n  \"seatsAvailable\": 2\n}"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"eventId\": 2,\n    \"userId\": 3,\n    \"startLocation\": \"Montréal, Paris\",\n    \"departureAt\": \"2027-06-12T08:00:00.000Z\",\n    \"price\": 5,\n    \"seatsAvailable\": 2,\n    \"maxDetourMinutes\": 30,\n    \"createdAt\": \"2026-11-26T14:10:38.597Z\",\n    \"updatedAt\": \"2026-11-26T14:10:38.602Z\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /carpools/2?userId=3",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carpools/{{testCarpoolId}}?userId=3"
+            }
+          },
+          "response": [
+            {
+              "name": "204 No Content",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/carpools/{{testCarpoolId}}?userId=3"
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": ""
+                }
+              ],
+              "body": ""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Réponse 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "testUserId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testGroupId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testThreadId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testMessageId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testCommentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testAlbumId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testPhotoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testPhotoCommentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testPollId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testQuestionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testQuestion2Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testOptionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testExtraOptionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testQuestion2OptionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testTicketTypeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testTicketId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testShoppingItemId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testCarpoolId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ticketBuyerEmail",
+      "value": "postman-1795702238279@example.test",
+      "type": "string"
+    }
+  ]
+}

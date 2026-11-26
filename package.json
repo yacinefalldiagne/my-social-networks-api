@@ -1,0 +1,24 @@
+{
+  "name": "my-social-networks-api",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API REST de réseau social événementiel avec Express et SQLite embarqué.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "seed": "node scripts/seed.js",
+    "postman:generate": "node scripts/generate-postman.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {}
+}
